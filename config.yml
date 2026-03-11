@@ -1,0 +1,46 @@
+# XBridge 合约部署配置
+
+# 网络配置
+# 私钥不需要写在这里，部署时会交互式输入
+networks:
+  sepolia:
+    rpc_url: "https://sepolia.infura.io/v3/f05f2e17cd7a4b9caf9a06d507c042a1"
+    chain_id: 11155111
+    # Chainlink ETH/USD Price Feed (Sepolia)
+    price_feed: "0x694AA1769357215DE4FAC081bf1f309aDC325306"
+  
+  mainnet:
+    rpc_url: "https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY"
+    chain_id: 1
+    # Chainlink ETH/USD Price Feed (Mainnet)
+    price_feed: "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+
+# Etherscan API（可选，仅用于合约源码验证）
+# 不填也能正常部署，只是合约在区块浏览器上不会显示源码
+etherscan:
+  api_key: ""
+
+# 合约部署配置（5个多签钱包）
+deploy:
+  # 国库池地址（接收 10% 代币 + 无推荐人时的推荐奖励）
+  treasury: "0x12899F30AD4d500ff33CB6B18e2cF6e0040B00F3"
+
+  # 激励池地址（接收 10% 代币 + 停售后剩余代币）
+  incentive_pool: "0x91df05227F72096e4b2F4927C6b1f86092bFaD30"
+
+  # 认购池地址（接收 1000 USD 等值 ETH 入金）
+  subscribe_pool: "0x4c9e273e64D6F40aa7aB809a3cE5D9BE2a21A578"
+
+  # 基金池地址（接收 0.02 ETH 固定费用入金）
+  fund_pool: "0xf2F304e397Ec7Ee7C8399522f2118225faEaea7A"
+
+  # 代币管理地址（触发结束预售，剩余代币转入激励池）
+  token_admin: "0xA6019387FCe40A2D9104E42eAf3F3Ff7b3E3B747"
+
+  # burner 地址在部署时自动生成新钱包，私钥会输出到控制台
+
+  # 认购金额（USD，不含手续费）
+  target_usd: 1000
+
+  # 锁定期（分钟），72小时 = 4320分钟
+  lock_period: 4320
